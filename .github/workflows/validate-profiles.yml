@@ -1,0 +1,41 @@
+name: YCU 프로필 검증
+
+on:
+  push:
+    branches: ["main", "cursor/**"]
+    paths:
+      - 'prompt/**/*.md'
+  pull_request:
+    branches: ["main"]
+    paths:
+      - 'prompt/**/*.md'
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: 코드 체크아웃
+        uses: actions/checkout@v4
+      
+      - name: Python 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      - name: 의존성 설치
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+      
+      - name: 프로필 검증
+        run: |
+          python scripts/validate_profiles.py
+      
+      - name: 검증 결과 요약
+        if: always()
+        run: |
+          echo "## 🔍 프로필 검증 완료" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "변경된 프로필들이 YCU 세계관 규칙을 준수하는지 확인했습니다." >> $GITHUB_STEP_SUMMARY

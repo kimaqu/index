@@ -1,0 +1,98 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "YCU: 캐릭터 프로필 생성",
+      "type": "shell",
+      "command": "python3",
+      "args": [
+        "scripts/generate_character.py",
+        "${input:characterName}",
+        "${input:species}",
+        "${input:tier}"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "YCU: 전투 시뮬레이션",
+      "type": "shell",
+      "command": "python3",
+      "args": [
+        "scripts/battle_simulation.py",
+        "${input:character1}",
+        "${input:character2}",
+        "${input:environment}"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "YCU: 모든 프로필 검증",
+      "type": "shell",
+      "command": "python3",
+      "args": ["scripts/validate_profiles.py"],
+      "problemMatcher": [],
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "YCU: Python 의존성 설치",
+      "type": "shell",
+      "command": "pip install -r requirements.txt",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "characterName",
+      "type": "promptString",
+      "description": "캐릭터 이름을 입력하세요",
+      "default": "백설"
+    },
+    {
+      "id": "species",
+      "type": "promptString",
+      "description": "종을 입력하세요 (예: 시베리안 허스키)",
+      "default": "백두산호랑이"
+    },
+    {
+      "id": "tier",
+      "type": "promptString",
+      "description": "티어를 입력하세요 (선택사항, 엔터로 스킵)",
+      "default": ""
+    },
+    {
+      "id": "character1",
+      "type": "promptString",
+      "description": "첫 번째 캐릭터 이름",
+      "default": "Saitama"
+    },
+    {
+      "id": "character2",
+      "type": "promptString",
+      "description": "두 번째 캐릭터 이름",
+      "default": "Satoru_Gojo"
+    },
+    {
+      "id": "environment",
+      "type": "promptString",
+      "description": "전투 환경 (선택사항, 기본값: 평지)",
+      "default": "평지"
+    }
+  ]
+}
